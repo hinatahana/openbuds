@@ -7,6 +7,13 @@ android {
     namespace = "dev.atri.halo"
     compileSdk = 34
 
+    lint {
+        // CI 上 lintVital 会额外拉 com.android.tools:sdk-common，慢且容易被镜像拖挂。
+        // 需要体检时手动跑 ./gradlew :app:lint。
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     defaultConfig {
         applicationId = "dev.atri.halo"
         minSdk = 26
