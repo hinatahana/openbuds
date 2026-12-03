@@ -124,7 +124,9 @@ class HaloBle(private val ctx: Context) {
 
         override fun game(on: Boolean) { ui { gameOn = on } }
 
-        override fun log(kind: Int, msg: String) { log(kind, msg) }
+        // ⚠️ 必须显式写 this@HaloBle：匿名对象内部裸写 log() 会解析到本 override 自身，
+        // 变成无限递归 → StackOverflowError → 一收状态帧就闪退（0.17.0/0.18.0 的崩溃根因）。
+        override fun log(kind: Int, msg: String) { this@HaloBle.log(kind, msg) }
     }
 
     private var gatt: BluetoothGatt? = null

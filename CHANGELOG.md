@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## [0.18.1] - 2026-12-03 18:47
+
+### 修复：连上耳机后立刻闪退（StackOverflowError）
+
+**根因**：`HaloBle` 里的 `CodecSink` 实现写成了自递归。
+
+```kotlin
+override fun log(kind: Int, msg: String) { log(kind, msg) }   // 自己调自己
+```
+
+匿名对象内部裸写 `log(...)` 会解析到**这个 override 自身**，不是外层的 `HaloBle.log`。
+只要耳机回一帧需要打日志的状态帧就无限递归 → `java.lang.StackOverflowError` → 闪退。
+
+这个 bug 是 0.17.0 抽 `CodecSink` 时引入的，而 0.17.0 因为 adb 掉线没在真机跑过，
+于是被 0.18.0 原样带到线上——那版 App 一连接就崩。
+
+**修复**：`this@HaloBle.log(kind, msg)`，并加了注释说明为什么不能省 `this@`。
+
+### 验证（vivo V2352A / Android 16，release 包）
+
+- 冷启动 → 自动重连 → 已连接 · MTU 220 → 左右耳电量读数正常（100% / 100%）
+- 连点降噪/通透/关闭、游戏模式开关，无崩溃，进程号不变（未重启）
+- `logcat` 里 `StackOverflow` / `FATAL` 计数为 0
+
 ## [0.18.0] - 2026-12-03 18:30
 
 ### 变更：应用改名 OpenBuds，包名随之调整
