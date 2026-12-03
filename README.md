@@ -87,8 +87,8 @@ UI  ──Command──▶  Codec（qcy-wuqi / …）  ──Frame──▶  Tra
 
 ## 授权
 
-- **代码**：GPL-3.0，见 [`LICENSE`](LICENSE)
-- **角色素材**（界面里的 Q 版鲸鱼娘）：CC BY-NC-SA 4.0，**不适用 GPL**，详见 [`CREDITS.md`](CREDITS.md)
+- **代码**：MIT，见 [`LICENSE`](LICENSE)
+- **角色素材**（界面里的 Q 版鲸鱼娘）：CC BY-NC-SA 4.0，**不适用 MIT**，详见 [`CREDITS.md`](CREDITS.md)
   → 因此本项目不收费、不挂广告，也不要拿素材去商用
 
 ## 免责

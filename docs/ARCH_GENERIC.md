@@ -171,8 +171,8 @@ capabilities.battery.case == false        → 不显示仓电量，而不是显�
 2. **命名不能再绑 Halo**：既然目标是通用，仓库名/App 名带 `LINKLIKE` 或 `Halo` 就自相矛盾。
    建议 App 名中性（如 `OpenBuds` / `BudsControl`），Halo 只作为内置的一个 profile。
    包名 `dev.atri.halo` 可以保留（改包名会丢用户数据），但要在 README 说明。
-3. **GPL-3.0 与社区 profile**：GPL 要求分发时提供源码，profile 是数据文件，跟着仓库走没问题；
-   但如果以后想让别人复用到别的项目里，GPL 会传染。这个取舍要接受。
+3. **MIT 与社区 profile**：MIT 允许别人把 profile 数据复用到别的项目，只要求保留版权声明；
+   代价是不强制改进回流，靠社区自觉。这个取舍已接受。
 
 ---
 
@@ -181,4 +181,4 @@ capabilities.battery.case == false        → 不显示仓电量，而不是显�
 - **先做 P1 + P2 再公开**。现在的代码开源出去，别人接手的成本比自己写还高；
   做完 P1/P2，README 里那句"加机型只要一份 JSON"才站得住，才有人愿意 PR。
 - P3 之后再谈 B 站视频 —— 那时候有"两个品牌都能用"的画面，比只讲一个型号有说服力。
-- 现阶段先把 GPL-3.0 + CREDITS 落好，代码层面照旧，不急着重构。
+- 现阶段先把 MIT + CREDITS 落好，代码层面照旧，不急着重构。

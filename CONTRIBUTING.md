@@ -124,4 +124,4 @@ class XxxCodec : Codec {
 
 ## 授权
 
-代码 GPL-3.0；角色素材 CC BY-NC-SA 4.0（见 `CREDITS.md`）。提交即表示你同意代码以 GPL-3.0 发布。
+代码 MIT；角色素材 CC BY-NC-SA 4.0（见 `CREDITS.md`）。提交即表示你同意代码以 MIT 发布。
