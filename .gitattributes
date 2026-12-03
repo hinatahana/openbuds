@@ -1,0 +1,16 @@
+# 统一行尾，避免 Windows 上 checkout 出 CRLF 把 gradlew 的 shebang 弄坏
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制资源：不做行尾转换
+*.jar binary
+*.png binary
+*.webp binary
+*.jks binary
+*.keystore binary
+
+# Gradle wrapper 脚本在 CI 上要能直接执行
+gradlew text eol=lf

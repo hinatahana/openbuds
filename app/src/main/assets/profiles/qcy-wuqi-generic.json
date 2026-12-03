@@ -1,0 +1,45 @@
+{
+  "id": "qcy-wuqi-generic",
+  "vendor": "QCY / WuQi 公版",
+  "models": ["(generic)"],
+  "transport": "ble-gatt",
+  "codec": "qcy-wuqi",
+
+  "match": {
+    "namePrefix": ["QCY", "MELOBUDS", "SoundPEATS", "WUQI", "Halo"],
+    "serviceUuids": [],
+    "gattFingerprint": ["00007033", "0000a001"]
+  },
+
+  "wire": {
+    "writeServices": ["00007033", "0000a001"],
+    "writeChar": "00001001",
+    "statusService": "0000a001",
+    "statusChar": "00001002",
+    "eqChar": "0000000b",
+    "eqLength": 11,
+    "keyMapChar": "0000000d",
+    "readOrder": ["00000008", "00000009", "00000007", "0000000b", "00001002"]
+  },
+
+  "capabilities": {
+    "batteryLeft": true,
+    "batteryRight": true,
+    "batteryCase": false,
+    "ancModes": ["off", "anc", "trans"],
+    "ancDepthLevels": 3,
+    "ancScenePresets": false,
+    "transLevels": 1,
+    "eqPresets": 6,
+    "eqBands": 0,
+    "gameMode": true,
+    "keyMapping": false
+  },
+
+  "quirks": {
+    "transLevelFixed": "4",
+    "ancLegacyOnly": "true",
+    "eqWriteLength": "11",
+    "note": "同 SoC 的兜底档案：能连能读电量，但降噪/EQ 取值可能因固件不同而不生效。欢迎 PR 修正后复制成独立档案"
+  }
+}

@@ -1,0 +1,4 @@
+<resources>
+    <!-- 纯色兜底；实际图标底色用的是 drawable/ic_launcher_bg 的淡蓝渐变 -->
+    <color name="ic_launcher_background">#E2EEFE</color>
+</resources>

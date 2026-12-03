@@ -1,0 +1,38 @@
+# ---- 构建产物 ----
+build/
+.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+local.properties
+
+# ---- 签名：绝不入仓库 ----
+*.jks
+*.keystore
+keystore.properties
+release/
+
+# ---- 本地历史备份（重构过程中留的 .bak 不进历史）----
+*.bak
+*.bak-*
+_backup/
+app/icon_bak_*/
+
+# ---- IDE ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- 设计稿 / 录屏：体积大，放网盘 ----
+design/
+
+# ---- 日志 ----
+build.log
+*.log
+
+# ---- 个人运维笔记（含本机绝对路径，不公开）----
+docs/GITHUB_SETUP.md
+docs/OPENSOURCE_PLAN.md

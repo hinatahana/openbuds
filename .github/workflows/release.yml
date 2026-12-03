@@ -1,0 +1,61 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      # 注意：GitHub Actions 的 if 条件里不能直接读 secrets，必须先过一层 env
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 还原签名密钥
+        # 仓库 Secrets 里存 base64 后的 keystore；没有就跳过（出的是 debug 签名的包）
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
+          echo "RELEASE_KEYSTORE=$RUNNER_TEMP/ks/release.jks" >> "$GITHUB_ENV"
+
+      - name: 构建
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew 2>/dev/null || true
+          if [ -x ./gradlew ]; then ./gradlew :app:assembleRelease --no-daemon
+          else gradle :app:assembleRelease --no-daemon; fi
+
+      - name: 收集产物
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/app-release.apk
+          ls -lh out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/app-release.apk
+
+      - name: 建 Release（仅 tag 触发）
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/app-release.apk
+          generate_release_notes: true
