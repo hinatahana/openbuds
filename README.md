@@ -1,9 +1,12 @@
-# HaloControl（暂定名）
+# OpenBuds
 
 一个**免账号、免联网、无广告**的蓝牙耳机控制端，专注那些"官方 App 早就没人维护"的型号。
 
 > 非官方项目，与任何厂商无关。目前**只在一台 LINKLIKE Halo 一代上完整实测**，
 > 同 SoC（物奇 WQ7033/7034，即 QCY/公版那套 `FF` 帧）的机型通过 profile 兜底可用，功能可能不全。
+>
+> 包名 `dev.atri.openbuds`。v0.18.0 之前的版本叫 HaloControl（包名 `dev.atri.halo`），
+> 两者在 Android 里是两个独立应用，装新版前请先卸载旧版。
 
 ## 能干什么
 
