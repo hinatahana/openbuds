@@ -11,6 +11,11 @@ data class DeviceProfile(
     val id: String,
     val vendor: String,
     val models: List<String>,
+    /**
+     * 界面标题要显示的产品名（如 "LINKLIKE Halo"）。
+     * 留空则回落到蓝牙广播名 —— 因为耳机自报的型号往往只是 SoC 代号（WQ00），不能当产品名用。
+     */
+    val displayName: String = "",
     val transport: String,          // ble-gatt / spp / hybrid
     val codec: String,              // qcy-wuqi / ...
     val match: MatchRule,
@@ -71,6 +76,7 @@ data class DeviceProfile(
                 id = o.optString("id", "unknown"),
                 vendor = o.optString("vendor", "Unknown"),
                 models = o.optJSONArray("models").toStringList(),
+                displayName = o.optString("displayName", ""),
                 transport = o.optString("transport", "ble-gatt"),
                 codec = o.optString("codec", "qcy-wuqi"),
                 match = MatchRule(

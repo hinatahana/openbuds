@@ -280,8 +280,8 @@ private fun HomeScreen(
         // ---- 标题区（钉死，整页不滚动） ----
         Spacer(Modifier.height(10.dp))
         Text(
-            // 连上后显示设备自报的型号，没连上就显示 App 名
-            if (ble.modelName.isNotBlank()) ble.modelName else "OpenBuds",
+            // 产品名优先：档案 displayName > 蓝牙广播名 > 自报型号（可能是 SoC 代号）
+            ble.title,
             fontSize = 24.sp, lineHeight = 32.sp,
             fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface
         )

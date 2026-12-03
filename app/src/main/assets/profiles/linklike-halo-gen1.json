@@ -2,6 +2,7 @@
   "id": "linklike-halo-gen1",
   "vendor": "LINKLIKE",
   "models": ["Halo"],
+  "displayName": "LINKLIKE Halo",
   "transport": "ble-gatt",
   "codec": "qcy-wuqi",
 

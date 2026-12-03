@@ -91,6 +91,26 @@ class HaloBle(private val ctx: Context) {
     /** 当前匹配到的机型档案；null = 没认出来，走保守默认 */
     var profile by mutableStateOf<DeviceProfile?>(null); private set
 
+    /**
+     * 界面标题。优先级：档案的产品名 > 蓝牙广播名 > 耳机自报型号 > App 名。
+     *
+     * 耳机自报的 `modelName` 常常只是 SoC 代号（例如物奇的 WQ00），不是给用户看的产品名，
+     * 所以排最后，并且明显是代号时直接跳过。
+     */
+    val title: String
+        get() {
+            profile?.displayName?.takeIf { it.isNotBlank() }?.let { return it }
+            connectedName.takeIf { it.isNotBlank() }?.let { return it }
+            modelName.takeIf { it.isNotBlank() && !isSocCodename(it) }?.let { return it }
+            return "OpenBuds"
+        }
+
+    private fun isSocCodename(s: String): Boolean {
+        val v = s.trim()
+        // WQ00 / WQ7033 / QCC3084 / BES2600 这类「字母前缀 + 纯数字」的芯片代号
+        return Regex("^[A-Z]{2,4}[0-9]{2,5}[A-Z]?$", RegexOption.IGNORE_CASE).matches(v)
+    }
+
     private val codec: Codec
         get() = when (profile?.codec) {
             "qcy-wuqi", null -> qcyCodec
@@ -238,7 +258,8 @@ class HaloBle(private val ctx: Context) {
             when (newState) {
                 BluetoothProfile.STATE_CONNECTED -> {
                     log(2, "已连接 status=$status，发现服务")
-                    ui { connectedName = runCatching { g.device.name ?: g.device.address }.getOrNull() ?: "?" }
+                    // 只要广播名；拿不到就留空（别用 MAC 顶替，那不是给人看的）
+                    ui { connectedName = runCatching { g.device.name }.getOrNull().orEmpty() }
                     g.discoverServices()
                 }
                 BluetoothProfile.STATE_DISCONNECTED -> {
