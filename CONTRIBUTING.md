@@ -45,13 +45,82 @@
 **判定标准**：至少在真机上验证过「能连上 + 电量读数正确 + 不会闪退」，其余功能可以不完整。
 不确定的能力宁可写保守值 —— 显示错比不显示更糟。
 
-## 提交代码
+## 加新协议族：Codec 骨架
 
-如果你要加新协议族（`codec` 不是 `qcy-wuqi`）：
+如果诊断信息里的 GATT 表跟 `7033`/`a001` 完全不沾边，那就是新协议族，需要写一个 Codec。
+接口只有两个方法，**不用碰 UI、不用碰蓝牙 API**。把下面这段发给任意 AI 编程助手即可照着做：
 
-1. 在 `core/` 下新增一个 `Codec` 实现，`HaloBle.codec` 的 `when` 里加分支；
-2. 新加一份 profile JSON 指向它；
-3. **release 包必须在真机上跑过一遍**才能发版 —— 0.17.0 就是没在真机跑，把自递归崩溃带上了线。
+> 请在 `app/src/main/java/dev/atri/openbuds/core/` 下新增 `XxxCodec.kt`，实现 `Codec` 接口。
+> 参考同目录的 `QcyWuqiCodec.kt` 和 `Codec.kt`。
+> 我提供的抓包数据是：[粘贴 Issue 里的诊断 JSON 和抓包字节]。
+> 要求：把命令编成帧、把收到的字节解成状态事件，只用接口里的 API，不改 UI 代码。
+> 写完后跑 `gradle :app:compileDebugKotlin` 确认编译通过。
+
+接口签名（`core/Codec.kt`）：
+
+```kotlin
+interface Codec {
+    /** 一条命令可能对应多帧，顺序即发送顺序 */
+    fun encode(cmd: Command, profile: DeviceProfile): List<Frame>
+
+    /** 解一帧；认不出来返回 false，让上层记日志，不要瞎猜 */
+    fun decode(charShort: String, value: ByteArray, profile: DeviceProfile, sink: CodecSink): Boolean
+}
+
+interface CodecSink {
+    fun battery(left: Int, right: Int, case: Int, caseRawPercent: Int)
+    fun model(name: String)
+    fun firmware(hex: String)
+    fun eqPreset(type: Int)
+    fun anc(mode: Int, level: Int, transLevel: Int)
+    fun game(on: Boolean)
+    fun log(kind: Int, msg: String)   // 0=tx 1=rx 2=sys 3=err
+}
+```
+
+最小骨架：
+
+```kotlin
+package dev.atri.openbuds.core
+
+class XxxCodec : Codec {
+    override fun encode(cmd: Command, profile: DeviceProfile): List<Frame> = when (cmd) {
+        is Command.SetGame -> listOf(
+            Frame(profile.wire.writeServices, profile.wire.writeChar,
+                  byteArrayOf(0x5A, 0x03, 0x09, if (cmd.on) 1 else 0))
+        )
+        // 其它命令按抓包结果补；没搞定的返回 emptyList()，不要硬猜
+        else -> emptyList()
+    }
+
+    override fun decode(charShort: String, value: ByteArray,
+                        profile: DeviceProfile, sink: CodecSink): Boolean {
+        if (charShort != profile.wire.statusChar) return false
+        // 按抓包结果解析 value，然后往 sink 灌：
+        // sink.battery(left, right, case, caseRawPercent)
+        // sink.anc(mode, level, transLevel)
+        sink.log(1, "解码: " + value.joinToString(" ") { "%02x".format(it) })
+        return true
+    }
+}
+```
+
+**接线三处**（都在 `HaloBle.kt`）：
+
+1. 加实例：`private val xxxCodec = XxxCodec()`
+2. `codec` getter 的 `when` 里加分支：`"xxx" -> xxxCodec`
+3. profile JSON 的 `"codec"` 字段改成 `"xxx"`
+
+**两个必须注意的坑**：
+
+- `Frame(servicePrefixes, charShort, bytes)` 里 `servicePrefixes` 是**服务 UUID 前缀列表**，
+  不是完整 UUID；写入目标由 `profile.wire` 决定，Codec 不自己写死特征。
+- 如果你要改 `HaloBle` 里的 `sink` 实现，转发日志必须写 `this@HaloBle.log(...)`。
+  匿名对象里裸写 `log(...)` 会解析到 override 自己 → 无限递归 → 一收状态帧就闪退。
+  0.17.0/0.18.0 就是这么崩的。
+
+**完成标准**：compileDebugKotlin 通过 + **release 包在真机上跑过一遍**（连接、读电量、不闪退）。
+0.17.0 就是没在真机跑把自递归崩上了线，这条是硬要求。
 
 ## 授权
 
