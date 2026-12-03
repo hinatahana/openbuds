@@ -48,6 +48,13 @@ UI  ──Command──▶  Codec（qcy-wuqi / …）  ──Frame──▶  Tra
 
 `quirks` 是实测踩坑的沉淀：`transLevelFixed`、`eqWriteLength`、`caseBatteryAlwaysZero` …
 
+### 你的耳机不在列表里？
+
+打开 App「更多」页 →「耳机型号不在支持列表？」→ 连上耳机 →「复制诊断信息」，
+然后把 JSON 贴到 [新机型适配 Issue](../../issues/new/choose)，补上品牌和具体型号就行。
+导出的内容**不含蓝牙 MAC 地址**。同协议族的机型通常只要加一份 JSON；
+完全不同的协议族需要写解码器，也欢迎提 PR。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
 ## 已知的重要坑（写给后来的人）
 
 1. **BLE 广播会被 A2DP 掐掉**：耳机一旦连上手机听歌，BLE 广播就停，`connectGatt` 直接超时。
@@ -72,8 +79,9 @@ UI  ──Command──▶  Codec（qcy-wuqi / …）  ──Frame──▶  Tra
 
 ## 文档
 
-- [`docs/PROTOCOL.md`](docs/PROTOCOL.md) —— 协议逆向笔记（实测，含失败记录）
-- [`docs/CAPABILITIES.md`](docs/CAPABILITIES.md) —— 能力盘点：哪些命令能用、哪些固件不支持
+- [`PROTOCOL.md`](PROTOCOL.md) —— 协议逆向笔记（实测，含失败记录）
+- [`CAPABILITIES.md`](CAPABILITIES.md) —— 能力盘点：哪些命令能用、哪些固件不支持
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) —— 怎么一起适配新耳机
 - [`docs/ARCH_GENERIC.md`](docs/ARCH_GENERIC.md) —— 通用化架构与迁移路线
 - [`CHANGELOG.md`](CHANGELOG.md) —— 版本记录
 

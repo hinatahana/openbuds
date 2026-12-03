@@ -1,6 +1,13 @@
 # CHANGELOG
 
-## [0.18.2] - 2026-12-03 19:00
+## [0.18.3] - 2026-12-03 19:10
+
+### 新增：一键导出机型诊断信息
+
+- 「更多」页新增「复制诊断信息」：广播名、自报型号、固件、GATT 表、读到的状态值，导出为 JSON
+- 不含蓝牙 MAC 地址，可直接贴到 GitHub Issue
+- 配套 `CONTRIBUTING.md` + 新机型 Issue 模板，别人不用会写 Kotlin 也能贡献档案
+- 修正 README 里 `PROTOCOL.md` / `CAPABILITIES.md` 的断链
 
 ### 修复：标题显示 WQ00（SoC 代号）而不是产品名
 

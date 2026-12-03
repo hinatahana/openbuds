@@ -32,6 +32,8 @@ import dev.atri.openbuds.core.DeviceProfile
 import dev.atri.openbuds.core.Frame
 import dev.atri.openbuds.core.ProfileStore
 import dev.atri.openbuds.core.QcyWuqiCodec
+import org.json.JSONArray
+import org.json.JSONObject
 import java.util.UUID
 
 /**
@@ -159,6 +161,46 @@ class HaloBle(private val ctx: Context) {
     // ---- 地址记忆（BLE 地址是固定 public MAC，可复用）----
     private val prefs = ctx.getSharedPreferences("halo", Context.MODE_PRIVATE)
     fun savedAddr(): String = prefs.getString("addr", "") ?: ""
+
+    /**
+     * 导出一份「机型档案草稿」JSON，供别人在 GitHub 上提 Issue / PR 适配新机型。
+     *
+     * 刻意不写 MAC：OUI 之外的地址属于个人设备标识，公开仓库不该带出去。
+     * 广播名、GATT 表、自报型号这些才是判断协议族真正需要的信息。
+     */
+    fun exportDiagnostic(): String {
+        val o = JSONObject()
+        o.put("app", "OpenBuds")
+        o.put("bluetoothName", connectedName)
+        o.put("reportedModel", modelName)
+        o.put("firmware", fwVer)
+        o.put("matchedProfile", profile?.id.orEmpty())
+        o.put("profileVendor", profile?.vendor.orEmpty())
+        o.put("mtu", mtu)
+
+        val gatt = JSONArray()
+        gattRows.forEach { r ->
+            val e = JSONObject()
+            e.put("service", r.service)
+            e.put("char", r.char)
+            e.put("props", r.props)
+            gatt.put(e)
+        }
+        o.put("gatt", gatt)
+
+        val readings = JSONObject()
+        readings.put("batteryLeft", batLeft)
+        readings.put("batteryRight", batRight)
+        readings.put("batteryCaseRaw", batCaseRaw)
+        readings.put("ancMode", ancMode)
+        readings.put("ancLevel", ancLevel)
+        readings.put("transLevel", transLevel)
+        readings.put("eqPreset", eqPreset)
+        o.put("readings", readings)
+
+        o.put("note", "请补上耳机的品牌和具体型号；能连上但功能不对时，附上期望的行为")
+        return o.toString(2)
+    }
     private fun saveAddr(a: String) {
         if (a.isNotBlank()) prefs.edit().putString("addr", a).apply()
     }

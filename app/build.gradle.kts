@@ -18,8 +18,8 @@ android {
         applicationId = "dev.atri.openbuds"
         minSdk = 26
         targetSdk = 34
-        versionCode = 36
-        versionName = "0.18.2"
+        versionCode = 37
+        versionName = "0.18.3"
     }
 
     // 签名：

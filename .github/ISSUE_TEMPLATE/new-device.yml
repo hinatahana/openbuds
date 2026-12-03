@@ -1,0 +1,54 @@
+name: 新机型适配
+description: 你的耳机连不上或功能不对，提供诊断信息让我们加一份档案
+title: "[新机型] "
+labels: ["device-profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢帮忙 :) 不用会写代码，照着填就行。
+        诊断信息在 App「更多」页 →「耳机型号不在支持列表？」→「复制诊断信息」。
+        **请不要贴蓝牙 MAC 地址**（导出的 JSON 已经帮你去掉了）。
+  - type: input
+    id: brand
+    attributes:
+      label: 品牌
+      placeholder: 例如 QCY / LINKLIKE / SoundPEATS
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 具体型号
+      placeholder: 例如 T13 / Halo 一代
+      description: 盒子或官方 App 里写的名字，不是 SoC 代号（WQ00 之类）
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: 诊断信息（原样粘贴）
+      description: 从 App 复制的整段 JSON
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: 哪些功能正常
+      placeholder: 例如：能连上、左右耳电量正确、蓝牙重命名正常
+    validations:
+      required: true
+  - type: textarea
+    id: broken
+    attributes:
+      label: 哪些功能不对
+      placeholder: 例如：降噪三档点了没反应；通透会啸叫；仓电量永远 0
+      description: 期望的行为也一起写，比如「官方 App 里降噪有弱/中/强三档」
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其它补充（可选）
+      description: 购买渠道、大概年份、官方 App 截图、抓包文件等

@@ -70,6 +70,7 @@ import dev.atri.openbuds.ui.blePermissionsGranted
 import kotlinx.coroutines.launch
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -77,6 +78,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -715,8 +717,10 @@ private fun ListRow(
 @Composable
 private fun DevScreen(ble: HaloBle, pad: PaddingValues) {
     val cs = MaterialTheme.colorScheme
+    val clipboard = LocalClipboardManager.current
     var input by remember { mutableStateOf("FF 03 0C 01 62") }
     var showGatt by remember { mutableStateOf(false) }
+    var copied by remember { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -756,6 +760,36 @@ private fun DevScreen(ble: HaloBle, pad: PaddingValues) {
                 InfoRow("连接参数", if (ble.phase == HaloBle.Phase.Ready) "MTU ${ble.mtu}" else "未连接")
                 InfoRow("GATT", "${ble.gattRows.size} 个特征")
                 InfoRow("协议", "QCY / WuQi", last = true)
+            }
+        }
+
+        // 适配新机型：一键导出诊断信息，给别人提 Issue 用
+        Spacer(Modifier.height(14.dp))
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = cs.surfaceVariant,
+            border = BorderStroke(1.dp, cs.outlineVariant)
+        ) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Text("耳机型号不在支持列表？", fontSize = 15.sp, fontWeight = FontWeight.Medium,
+                    color = cs.onSurface)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "连上耳机后复制下面这份诊断信息，连同品牌和具体型号发到 GitHub Issue，" +
+                        "就能加一份档案适配。导出的内容不含蓝牙 MAC 地址。",
+                    fontSize = 12.sp, color = cs.onSurfaceVariant
+                )
+                Spacer(Modifier.height(12.dp))
+                Button(
+                    onClick = {
+                        clipboard.setText(AnnotatedString(ble.exportDiagnostic()))
+                        copied = true
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+                ) {
+                    Text(if (copied) "已复制到剪贴板 ✓" else "复制诊断信息")
+                }
             }
         }
 
