@@ -1,4 +1,4 @@
-package dev.atri.halo.ui
+package dev.atri.openbuds.ui
 
 import android.Manifest
 import android.app.Activity

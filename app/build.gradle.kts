@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "dev.atri.halo"
+    namespace = "dev.atri.openbuds"
     compileSdk = 34
 
     lint {
@@ -15,11 +15,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "dev.atri.halo"
+        applicationId = "dev.atri.openbuds"
         minSdk = 26
         targetSdk = 34
-        versionCode = 33
-        versionName = "0.17.0"
+        versionCode = 34
+        versionName = "0.18.0"
     }
 
     // 签名：

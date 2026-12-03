@@ -1,4 +1,4 @@
-package dev.atri.halo
+package dev.atri.openbuds
 
 import android.Manifest
 import android.os.Build
@@ -62,11 +62,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import dev.atri.halo.ui.EqOverlay
-import dev.atri.halo.ui.ScanSheet
-import dev.atri.halo.ui.BlePermController
-import dev.atri.halo.ui.rememberBlePermission
-import dev.atri.halo.ui.blePermissionsGranted
+import dev.atri.openbuds.ui.EqOverlay
+import dev.atri.openbuds.ui.ScanSheet
+import dev.atri.openbuds.ui.BlePermController
+import dev.atri.openbuds.ui.rememberBlePermission
+import dev.atri.openbuds.ui.blePermissionsGranted
 import kotlinx.coroutines.launch
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -279,8 +279,12 @@ private fun HomeScreen(
     ) {
         // ---- 标题区（钉死，整页不滚动） ----
         Spacer(Modifier.height(10.dp))
-        Text("LINKLIKE Halo", fontSize = 24.sp, lineHeight = 32.sp,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            // 连上后显示设备自报的型号，没连上就显示 App 名
+            if (ble.modelName.isNotBlank()) ble.modelName else "OpenBuds",
+            fontSize = 24.sp, lineHeight = 32.sp,
+            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface
+        )
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(top = 6.dp)

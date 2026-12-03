@@ -1,4 +1,4 @@
-package dev.atri.halo
+package dev.atri.openbuds
 
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter

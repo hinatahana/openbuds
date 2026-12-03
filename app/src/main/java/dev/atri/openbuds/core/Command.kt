@@ -1,4 +1,4 @@
-package dev.atri.halo.core
+package dev.atri.openbuds.core
 
 /**
  * 命令的"意图层"。

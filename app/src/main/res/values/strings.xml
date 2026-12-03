@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面图标与最近任务里显示的名字 -->
+    <string name="app_name">OpenBuds</string>
+</resources>

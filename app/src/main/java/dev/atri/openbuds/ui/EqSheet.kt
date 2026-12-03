@@ -1,4 +1,4 @@
-package dev.atri.halo.ui
+package dev.atri.openbuds.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
@@ -54,7 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.atri.halo.HaloBle
+import dev.atri.openbuds.HaloBle
 import kotlin.math.roundToInt
 
 private val EaseM3 = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)

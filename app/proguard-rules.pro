@@ -4,7 +4,7 @@
 -dontwarn org.jetbrains.annotations.**
 
 # 协议层有按字节解析的常量，整体保留，避免 R8 合并/重命名后行为漂移
--keep class dev.atri.halo.HaloProtocol { *; }
+-keep class dev.atri.openbuds.HaloProtocol { *; }
 
 # Compose 运行时通过反射查找 @Composable 的默认参数，保留元数据
 -keepattributes Signature,InnerClasses,EnclosingMethod

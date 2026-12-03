@@ -1,4 +1,4 @@
-package dev.atri.halo.core
+package dev.atri.openbuds.core
 
 /**
  * 协议族的统一入口。

@@ -1,4 +1,4 @@
-package dev.atri.halo
+package dev.atri.openbuds
 
 /**
  * LINKLIKE Halo 私有 BLE 协议（中科蓝讯 Bluetrum 方案）

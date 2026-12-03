@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## [0.18.0] - 2026-12-03 18:30
+
+### 变更：应用改名 OpenBuds，包名随之调整
+
+从「单型号控制工具」转向通用耳机控制后，原来的名字和包名都不再合适。
+
+- **显示名**：`HALO 控制器` → `OpenBuds`。改为 `@string/app_name`，不再硬编码在 Manifest 里，
+  以后加翻译只要建 `values-zh/strings.xml`。
+- **包名 / applicationId**：`dev.atri.halo` → `dev.atri.openbuds`；源码目录同步移到
+  `java/dev/atri/openbuds/`，14 个文件的 `package` / `import` 全部更新。
+- **主题**：`Theme.Halo` → `Theme.OpenBuds`。
+- **首页标题**：原来写死 `LINKLIKE Halo`，现在连上后显示设备自报的型号，未连接时显示 `OpenBuds`——
+  通用化的前提是界面不该假设自己接的是哪台耳机。
+- `versionCode` 33 → 34。
+
+### ⚠️ 升级注意
+
+applicationId 变了，Android 视其为**另一个应用**：
+- 新包会和旧的「HALO 控制器」同时存在，**需要手动卸载旧版**；
+- 旧版的连接记录、设置不会带过来（本来也没存什么）；
+- 签名没变（还是同一个 keystore），但包名不同，`adb install -r` 覆盖不了旧包。
+
 ## [0.17.0] - 2026-12-03 18:05
 
 ### 重构：P1 抽出传输/协议/机型三层（行为零变化）
@@ -427,7 +449,7 @@
 ## [0.3.0] - 2026-11-30 22:35
 
 ### 新增
-- **地址记忆与自动重连**：BLE 地址是固定 public MAC（`DC:52:16:E3:5F:0F`），
+- **地址记忆与自动重连**：BLE 地址是固定 public MAC（`DC:52:16:XX:XX:XX`），
   连接成功后写入 SharedPreferences，下次启动直接连，不再扫描/手点。
   实测：完全重启 App（不带任何参数）0.34 秒连上。
 - **降噪强度三档**：弱 `0x61` / 中 `0x62` / 强 `0x63`。

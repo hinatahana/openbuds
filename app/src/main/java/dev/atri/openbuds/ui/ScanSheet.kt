@@ -1,4 +1,4 @@
-package dev.atri.halo.ui
+package dev.atri.openbuds.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
@@ -51,7 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import dev.atri.halo.HaloBle
+import dev.atri.openbuds.HaloBle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

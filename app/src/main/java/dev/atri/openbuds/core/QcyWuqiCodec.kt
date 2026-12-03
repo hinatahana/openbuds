@@ -1,4 +1,4 @@
-package dev.atri.halo.core
+package dev.atri.openbuds.core
 
 /**
  * WuQi（物奇 WQ7033/7034）公版协议 —— 也就是 QCY 那套 `FF <bodyLen> <cmdId> <paramLen> <params>`。

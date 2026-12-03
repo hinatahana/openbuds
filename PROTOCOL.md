@@ -80,8 +80,8 @@ EQ 响应解析（`O0`）：payload 里 `tag=4`，value = `bandNum(1) mode(1) ga
 
 ## 6. BLE 直读拿到的实料（20:27–20:35 实测）
 
-耳机 BLE 名（GATT `0x2A00`）= **`LINKLIKE Halo`**；BLE MAC `DC:52:16:E3:5F:0F`
-（经典地址 `1C:52:16:E3:5F:0E`，只差最后一字节）。MTU 220。
+耳机 BLE 名（GATT `0x2A00`）= **`LINKLIKE Halo`**；BLE MAC `DC:52:16:XX:XX:XX`
+（经典地址 `1C:52:16:XX:XX:XX`，只差最后一字节）。MTU 220。
 
 服务 `0xA001` 各特征读回：
 
@@ -118,7 +118,7 @@ App 2.0.1 里的机型清单只有 6 个名字：
 ## 8. 2026-11-30 21:00 现场实测（重要，推翻前面假设）
 
 ### 已经确认成立
-- 设备**已配对**：`Bonded devices` 里 `1C:52:16:E3:5F:0E [BR/EDR] LINKLIKE Halo`
+- 设备**已配对**：`Bonded devices` 里 `1C:52:16:XX:XX:XX [BR/EDR] LINKLIKE Halo`
 - SPP `00001101` 可连（SDP 查询约 7.8s）；自定义 UUID `B6632277-…` **设备上不存在**
 - 我们的请求帧和官方 App 代码**完全一致**：
   `f0(new byte[]{1,0})` → `bArr[0]=seq, [1]=0x27, [2]=1, [3]=0, [4]=2, [5]=0x01, [6]=0x00`

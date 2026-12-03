@@ -1,4 +1,4 @@
-package dev.atri.halo
+package dev.atri.openbuds
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -25,13 +25,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Stable
 import androidx.core.content.ContextCompat
-import dev.atri.halo.core.Codec
-import dev.atri.halo.core.CodecSink
-import dev.atri.halo.core.Command
-import dev.atri.halo.core.DeviceProfile
-import dev.atri.halo.core.Frame
-import dev.atri.halo.core.ProfileStore
-import dev.atri.halo.core.QcyWuqiCodec
+import dev.atri.openbuds.core.Codec
+import dev.atri.openbuds.core.CodecSink
+import dev.atri.openbuds.core.Command
+import dev.atri.openbuds.core.DeviceProfile
+import dev.atri.openbuds.core.Frame
+import dev.atri.openbuds.core.ProfileStore
+import dev.atri.openbuds.core.QcyWuqiCodec
 import java.util.UUID
 
 /**
